@@ -11,17 +11,184 @@ import {
   Lock, 
   ArrowRight, 
   CheckCircle2, 
-  Sparkles
+  Sparkles,
+  GraduationCap,
+  Building2,
+  TrendingUp,
+  MapPin,
+  ChevronRight
 } from 'lucide-react';
 
+interface TourCorridor {
+  id: string;
+  region: 'west-coast' | 'east-coast' | 'europe';
+  title: string;
+  subtitle: string;
+  objective: string;
+  badge: string;
+  highlights: string[];
+  protocol: string;
+}
+
 export default function IndochinePrivateLanding() {
+  const [activeTab, setActiveTab] = useState<'west-coast' | 'east-coast' | 'europe'>('west-coast');
+  const [selectedTour, setSelectedTour] = useState<string>('Silicon Valley Vanguard & Elite Academics');
   const [formData, setFormData] = useState({
     name: '',
     phoneOrZalo: '',
-    corridor: 'vn-to-europe',
+    corridor: 'Silicon Valley Vanguard & Elite Academics (West Coast)',
     notes: ''
   });
   const [submitted, setSubmitted] = useState(false);
+
+  const tours: TourCorridor[] = [
+    // West Coast
+    {
+      id: 'west-1',
+      region: 'west-coast',
+      title: 'Silicon Valley Vanguard & Elite Academics',
+      subtitle: 'San Francisco • Palo Alto • Silicon Valley • Napa Valley',
+      objective: 'Enterprise Access & Academic Scouting',
+      badge: 'Northern California',
+      highlights: [
+        'Private walkthroughs & AI salons at Nvidia HQ (Voyager) and Google Bay View',
+        'Curated private admissions walks at Stanford University & UC Berkeley with Vietnamese alumni',
+        'Helicopter transfer to Napa Valley boutique estate buyout with private chef broth service'
+      ],
+      protocol: 'Discreet Chauffeur & Private Aviation'
+    },
+    {
+      id: 'west-2',
+      region: 'west-coast',
+      title: 'Southern California Prestige & Entertainment Capital',
+      subtitle: 'Los Angeles • Beverly Hills • Westwood • Newport Beach',
+      objective: 'Academics & Commercial EB-5 Briefings',
+      badge: 'Greater Los Angeles',
+      highlights: [
+        'Admissions-focused private tours of UCLA and USC engineering and business programs',
+        'After-hours closed-door styling and allocations on Rodeo Drive and private studio dining',
+        'Executive site inspection of vetted commercial real estate and regional center EB-5 projects in Orange County'
+      ],
+      protocol: 'Tinted Executive Maybach Fleet'
+    },
+    {
+      id: 'west-3',
+      region: 'west-coast',
+      title: 'The California Horizon: Pacific Coast Highway Grand Tour',
+      subtitle: 'San Francisco • Big Sur • Pebble Beach • Santa Barbara',
+      objective: 'Grand Touring & Coastal Solitude',
+      badge: 'PCH Coastal',
+      highlights: [
+        'Supercar fleet (Ferrari / Porsche 911) staged with private luggage chase vehicle',
+        'Private estate stays at Post Ranch Inn and The Lodge at Pebble Beach with championship tee times',
+        'Dedicated multi-generational pacing with daily elder comfort broths and herbal tea services'
+      ],
+      protocol: 'Multi-Generational Leisure'
+    },
+    {
+      id: 'west-4',
+      region: 'west-coast',
+      title: 'Pacific Northwest Frontier & Global Titans',
+      subtitle: 'Seattle • Bellevue • San Juan Islands • Oregon',
+      objective: 'Global Titans & Wilderness Retreat',
+      badge: 'Pacific Northwest',
+      highlights: [
+        'Executive alumni tours across Microsoft campus, Amazon Spheres, and private Boeing facilities',
+        'Private campus scouting at University of Washington (UW) computer science & medical complexes',
+        'Floatplane charter from Lake Union to private San Juan Island cove for fresh seafood culinary buyout'
+      ],
+      protocol: 'Floatplane & Executive Access'
+    },
+
+    // East Coast
+    {
+      id: 'east-1',
+      region: 'east-coast',
+      title: 'The Ivy League & Heritage Corridor',
+      subtitle: 'Boston • Cambridge • New England Prep Academies',
+      objective: 'Ivy League & Boarding School Placement',
+      badge: 'New England',
+      highlights: [
+        'Private student-led campus inspections of Harvard, MIT, and Tufts with collegiate admissions coaches',
+        'Chauffeured inspection tours of Phillips Academy Andover, Phillips Exeter, and Groton School',
+        'Private classic schooner charter off Cape Cod paired with private dining at The Newbury Boston'
+      ],
+      protocol: 'Academic Stewardship'
+    },
+    {
+      id: 'east-2',
+      region: 'east-coast',
+      title: 'Empire Capital & Manhattan Salons',
+      subtitle: 'New York City • Hudson Yards • Upper East Side',
+      objective: 'High Finance & After-Hours Culture',
+      badge: 'New York City',
+      highlights: [
+        'Penthouse suite base at The Carlyle or Aman New York with 24/7 dedicated bilingual host',
+        'After-hours closed-door shopping salon buyouts at Bergdorf Goodman and Place Vendôme watchmakers',
+        'Private Columbia and NYU visits paired with Hudson Yards institutional asset and EB-5 briefings'
+      ],
+      protocol: 'Airside VIP Terminal Bypass'
+    },
+    {
+      id: 'east-3',
+      region: 'east-coast',
+      title: 'Capital Power & Mid-Atlantic Diplomacy',
+      subtitle: 'Washington D.C. • Georgetown • Middleburg, VA',
+      objective: 'Diplomatic Access & Renowned Academics',
+      badge: 'Mid-Atlantic',
+      highlights: [
+        'Behind-the-ropes evening access to the Smithsonian institutions, Library of Congress, and Capitol Hill',
+        'Private academic tours of Georgetown University and Johns Hopkins University campuses',
+        'Equestrian countryside retreat to historic Virginia estates and private vineyard buyouts'
+      ],
+      protocol: 'Discreet Security & Government Liaison'
+    },
+    {
+      id: 'east-4',
+      region: 'east-coast',
+      title: 'The Sunshine Sovereign: Finance & Coastal Estates',
+      subtitle: 'Miami • Brickell • Palm Beach • Surfside',
+      objective: 'Emerging Wealth & Oceanfront Leisure',
+      badge: 'South Florida',
+      highlights: [
+        'Private beachfront villa stay at The Surf Club with day yacht charter through Biscayne Bay to Key West',
+        'Curated briefings on Miami’s emerging financial corridor (Brickell) and trophy residential real estate',
+        'Worth Avenue private salon access and private dining inside exclusive Palm Beach private member clubs'
+      ],
+      protocol: 'Yacht Charter & Waterfront Discretion'
+    },
+
+    // Europe
+    {
+      id: 'eu-1',
+      region: 'europe',
+      title: 'Old World Prestige & Haute Couture',
+      subtitle: 'Paris • French Riviera • Monaco',
+      objective: 'Curator Access & Haute Horlogerie',
+      badge: 'Western Europe',
+      highlights: [
+        'Airside VIP tarmac escort (Salon 200) directly to Cheval Blanc Paris with in-suite herbal recovery service',
+        'After-hours private walkthrough of the Louvre or Musée d’Orsay led by a senior curator',
+        'Supercar coastal rally from Monaco through the Corniches to Saint-Jean-Cap-Ferrat private villa'
+      ],
+      protocol: 'Closed-Doors European Grand Tour'
+    }
+  ];
+
+  const filteredTours = tours.filter(tour => tour.region === activeTab);
+
+  const handleSelectTourToCustomize = (tourTitle: string) => {
+    setSelectedTour(tourTitle);
+    setFormData(prev => ({
+      ...prev,
+      corridor: `${tourTitle} (${activeTab === 'west-coast' ? 'West Coast' : activeTab === 'east-coast' ? 'East Coast' : 'Europe'})`,
+      notes: `Inquiry to customize the "${tourTitle}" corridor for our family.`
+    }));
+    const element = document.getElementById('dispatch');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +198,7 @@ export default function IndochinePrivateLanding() {
 
   return (
     <div className="min-h-screen bg-[#07080A] text-slate-100 font-sans selection:bg-[#C5A880] selection:text-black">
-      {/* Top Discretion Bar */}
+      {/* Navigation Bar */}
       <nav className="w-full border-b border-white/5 bg-[#0D0F12]/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-3">
@@ -44,7 +211,7 @@ export default function IndochinePrivateLanding() {
             </div>
           </div>
           <div className="flex items-center space-x-6 text-xs">
-            <a href="#corridors" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">Corridors</a>
+            <a href="#corridors-section" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">Curated Corridors</a>
             <a href="#palate" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">The Palate Protocol</a>
             <a href="#dispatch" className="px-4 py-2 rounded-full border border-[#C5A880]/40 bg-[#C5A880]/10 text-[#C5A880] hover:bg-[#C5A880] hover:text-black transition-all font-medium">
               Private Desk
@@ -53,7 +220,7 @@ export default function IndochinePrivateLanding() {
         </div>
       </nav>
 
-      {/* Hero Section */}
+      {/* Hero Header */}
       <section className="relative pt-24 pb-20 px-6 overflow-hidden border-b border-white/5">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-[#C5A880]/10 via-transparent to-transparent opacity-60 pointer-events-none" />
         
@@ -67,123 +234,148 @@ export default function IndochinePrivateLanding() {
           </h2>
           
           <p className="text-base md:text-lg text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
-            Delivering uncompromised privacy, closed-door access, and culturally attuned multi-generational comfort for discerning families and business leaders.
+            Uncompromised privacy, closed-doors access, university and enterprise scouting, and culturally attuned multi-generational comfort.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a 
-              href="#dispatch"
+              href="#corridors-section"
               className="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[#C5A880] text-black font-semibold text-xs uppercase tracking-wider hover:bg-[#D4B791] transition-all flex items-center justify-center gap-2"
             >
-              Consult Private Desk <ArrowRight className="w-4 h-4" />
+              Explore 8 U.S. Corridors <ArrowRight className="w-4 h-4" />
             </a>
             <a 
-              href="#preview"
+              href="#dispatch"
               className="w-full sm:w-auto px-8 py-3.5 rounded-lg border border-white/10 bg-white/5 text-slate-300 font-medium text-xs uppercase tracking-wider hover:bg-white/10 transition-all"
             >
-              Explore Sample Journey
+              Inquire With Senior Director
             </a>
           </div>
         </div>
       </section>
 
-      {/* Pillars of Distinction */}
-      <section id="corridors" className="py-20 px-6 max-w-6xl mx-auto">
-        <div className="text-center space-y-2 mb-16">
-          <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">Distinction in Execution</span>
-          <h3 className="text-2xl md:text-3xl font-serif text-white">Why Discerning Families Choose Indochine Private</h3>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="p-8 rounded-2xl bg-[#0D0F12] border border-white/5 hover:border-[#C5A880]/40 transition-all space-y-4">
-            <div className="h-10 w-10 rounded-lg bg-[#16191F] border border-white/10 flex items-center justify-center text-[#C5A880]">
-              <Lock className="w-5 h-5" />
-            </div>
-            <h4 className="text-lg font-serif text-white">Guaranteed Discretion & NDAs</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Airside VIP tarmac transfers bypassing public terminal lines. Tinted, unbranded executive fleets, and all chauffeurs and local hosts operating under binding non-disclosure agreements.
-            </p>
+      {/* Core Distinctions */}
+      <section id="palate" className="py-16 px-6 max-w-6xl mx-auto border-b border-white/5">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
+            <GraduationCap className="w-6 h-6 text-[#C5A880]" />
+            <h4 className="text-sm font-semibold text-white">Academic Placement</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">Private alumni tours of Ivy League, Stanford, UCLA, and elite boarding school campuses.</p>
           </div>
-
-          <div id="palate" className="p-8 rounded-2xl bg-[#0D0F12] border border-white/5 hover:border-[#C5A880]/40 transition-all space-y-4">
-            <div className="h-10 w-10 rounded-lg bg-[#16191F] border border-white/10 flex items-center justify-center text-[#C5A880]">
-              <Utensils className="w-5 h-5" />
-            </div>
-            <h4 className="text-lg font-serif text-white">The Palate & Elders Protocol</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Zero dietary fatigue. When traveling through Europe or America, our private culinary staff prepares simmered broths, hot tea services, and comforting palate recoveries for family elders on demand.
-            </p>
+          <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
+            <Building2 className="w-6 h-6 text-[#C5A880]" />
+            <h4 className="text-sm font-semibold text-white">Enterprise Salons</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">Executive access to Silicon Valley hubs, AI facilities, and Wall Street private salons.</p>
           </div>
-
-          <div className="p-8 rounded-2xl bg-[#0D0F12] border border-white/5 hover:border-[#C5A880]/40 transition-all space-y-4">
-            <div className="h-10 w-10 rounded-lg bg-[#16191F] border border-white/10 flex items-center justify-center text-[#C5A880]">
-              <Key className="w-5 h-5" />
-            </div>
-            <h4 className="text-lg font-serif text-white">Closed-Doors Global Access</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              After-hours private museum tours, reserved luxury timepiece allocations in Place Vendôme, and private Ivy League campus walks guided by Vietnamese alumni and admissions consultants.
-            </p>
+          <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
+            <TrendingUp className="w-6 h-6 text-[#C5A880]" />
+            <h4 className="text-sm font-semibold text-white">Commercial & EB-5</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">Discreet regional center project tours and prime commercial asset inspections.</p>
+          </div>
+          <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
+            <Utensils className="w-6 h-6 text-[#C5A880]" />
+            <h4 className="text-sm font-semibold text-white">The Palate Protocol</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">Dedicated culinary staff providing hot broths and elder dietary comfort on demand.</p>
           </div>
         </div>
       </section>
 
-      {/* Sample Journey Preview */}
-      <section id="preview" className="py-20 px-6 bg-[#0B0C0E] border-y border-white/5">
-        <div className="max-w-5xl mx-auto space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">Exemplary Curation</span>
-              <h3 className="text-2xl md:text-3xl font-serif text-white">Curated 10-Day Grand Corridor</h3>
-              <p className="text-xs text-slate-400 mt-1">Paris • French Riviera • Monaco</p>
-            </div>
-            <div className="text-xs text-[#C5A880] font-mono border border-[#C5A880]/30 px-3 py-1.5 rounded-lg bg-[#C5A880]/5">
-              Protocol: Multi-Generational Family
+      {/* Interactive 8 Tours / Corridors Section */}
+      <section id="corridors-section" className="py-20 px-6 max-w-6xl mx-auto space-y-12">
+        <div className="text-center space-y-3">
+          <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">Tailored Foundations</span>
+          <h3 className="text-3xl md:text-4xl font-serif text-white">Signature Regional Corridors</h3>
+          <p className="text-xs text-slate-400 max-w-xl mx-auto">
+            Choose a baseline itinerary for your family. Each journey is customized end-to-end by your dedicated Senior Director.
+          </p>
+
+          {/* Tab Selector */}
+          <div className="pt-6 flex justify-center">
+            <div className="inline-flex p-1.5 rounded-xl bg-[#0D0F12] border border-white/10 space-x-2">
+              <button
+                onClick={() => setActiveTab('west-coast')}
+                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all ${
+                  activeTab === 'west-coast'
+                    ? 'bg-[#C5A880] text-black shadow-lg'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                U.S. West Coast (4)
+              </button>
+              <button
+                onClick={() => setActiveTab('east-coast')}
+                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all ${
+                  activeTab === 'east-coast'
+                    ? 'bg-[#C5A880] text-black shadow-lg'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                U.S. East Coast (4)
+              </button>
+              <button
+                onClick={() => setActiveTab('europe')}
+                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all ${
+                  activeTab === 'europe'
+                    ? 'bg-[#C5A880] text-black shadow-lg'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Europe & Global
+              </button>
             </div>
           </div>
+        </div>
 
-          <div className="space-y-4">
-            <div className="p-6 rounded-xl bg-[#07080A] border border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-[#C5A880]/30 transition-all">
-              <div className="flex items-start space-x-4">
-                <div className="p-2.5 rounded-lg bg-[#16191F] border border-white/10 text-[#C5A880] mt-1">
-                  <Plane className="w-4 h-4" />
+        {/* Tour Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {filteredTours.map((tour) => (
+            <div 
+              key={tour.id} 
+              className="p-8 rounded-2xl bg-[#0D0F12] border border-white/10 hover:border-[#C5A880]/50 transition-all flex flex-col justify-between space-y-6 group"
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-mono text-[#C5A880] bg-[#C5A880]/10 border border-[#C5A880]/20 px-3 py-1 rounded-full uppercase">
+                    {tour.badge}
+                  </span>
+                  <span className="text-[11px] text-slate-500 font-mono flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#C5A880]" /> {tour.protocol}
+                  </span>
                 </div>
+
                 <div>
-                  <span className="text-xs font-mono text-[#C5A880]">Day 01 • Paris Tarmac</span>
-                  <h5 className="text-base font-medium text-white">Airside Salon 200 & Mercedes-Maybach Transfer</h5>
-                  <p className="text-xs text-slate-400 mt-1">Direct tarmac customs clearance. Escort to Cheval Blanc Paris. Hot herbal broth service prepared in-suite.</p>
+                  <h4 className="text-xl font-serif text-white group-hover:text-[#C5A880] transition-colors">{tour.title}</h4>
+                  <p className="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#C5A880]/80" /> {tour.subtitle}
+                  </p>
+                </div>
+
+                <div className="p-3 rounded-lg bg-[#07080A] border border-white/5">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block mb-1">Core Objective</span>
+                  <p className="text-xs font-medium text-slate-200">{tour.objective}</p>
+                </div>
+
+                <div className="space-y-2.5 pt-2">
+                  <span className="text-[10px] uppercase tracking-widest text-[#C5A880] font-semibold block">Curated Access Highlights</span>
+                  {tour.highlights.map((item, idx) => (
+                    <div key={idx} className="flex items-start space-x-2.5 text-xs text-slate-300">
+                      <ChevronRight className="w-3.5 h-3.5 text-[#C5A880] flex-shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
-              <span className="text-[11px] font-mono text-slate-500 uppercase">Private Aviation</span>
-            </div>
 
-            <div className="p-6 rounded-xl bg-[#07080A] border border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-[#C5A880]/30 transition-all">
-              <div className="flex items-start space-x-4">
-                <div className="p-2.5 rounded-lg bg-[#16191F] border border-white/10 text-[#C5A880] mt-1">
-                  <Key className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="text-xs font-mono text-[#C5A880]">Day 03 • Place Vendôme</span>
-                  <h5 className="text-base font-medium text-white">Closed-Door Salon & Allocation Access</h5>
-                  <p className="text-xs text-slate-400 mt-1">Private after-hours viewing for fine timepieces. Dedicated bilingual personal shopper managing in-lounge tax refunds.</p>
-                </div>
+              <div className="pt-4 border-t border-white/5">
+                <button
+                  onClick={() => handleSelectTourToCustomize(tour.title)}
+                  className="w-full py-3 rounded-lg bg-white/5 hover:bg-[#C5A880] text-slate-200 hover:text-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer border border-white/10 hover:border-[#C5A880]"
+                >
+                  Customize This Corridor <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
-              <span className="text-[11px] font-mono text-slate-500 uppercase">Exclusive Access</span>
             </div>
-
-            <div className="p-6 rounded-xl bg-[#07080A] border border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-[#C5A880]/30 transition-all">
-              <div className="flex items-start space-x-4">
-                <div className="p-2.5 rounded-lg bg-[#16191F] border border-white/10 text-[#C5A880] mt-1">
-                  <Compass className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="text-xs font-mono text-[#C5A880]">Day 06 • Cap-Ferrat & Monaco</span>
-                  <h5 className="text-base font-medium text-white">Private Yacht Charter & Supercar Corniche Drive</h5>
-                  <p className="text-xs text-slate-400 mt-1">Catamaran charter off Île Sainte-Marguerite with private wellness therapist, followed by a pre-staged Ferrari drive.</p>
-                </div>
-              </div>
-              <span className="text-[11px] font-mono text-slate-500 uppercase">Bespoke Touring</span>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -194,29 +386,29 @@ export default function IndochinePrivateLanding() {
             <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">Direct Communication</span>
             <h3 className="text-2xl md:text-3xl font-serif text-white">Initiate Private Travel Consultation</h3>
             <p className="text-xs text-slate-400 max-w-md mx-auto">
-              Our Senior Desk Directors in Vietnam and California operate with strict legal discretion. Inquire confidentially below.
+              Operated with strict legal confidentiality and NDAs across our desks in Los Angeles and Vietnam.
             </p>
           </div>
 
           {submitted ? (
-            <div className="p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-center space-y-3">
+            <div className="p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-center space-y-3 animate-fadeIn">
               <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
-              <h4 className="text-base font-medium text-white">Inquiry Received with Discretion</h4>
+              <h4 className="text-base font-medium text-white">Inquiry Received with Complete Discretion</h4>
               <p className="text-xs text-slate-300">
-                A Senior Director will reach out directly through your designated secure line within 4 hours.
+                A Senior Director will contact your secure line within 4 hours to begin tailoring your journey.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">Principal Name</label>
+                  <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">Principal / Family Office Name</label>
                   <input 
                     type="text" 
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    placeholder="e.g. Mr. Nguyen / Family Office"
+                    placeholder="e.g. Mr. Nguyen / Family Representative"
                     className="w-full text-xs p-3 rounded-lg bg-[#07080A] border border-white/10 focus:border-[#C5A880] focus:outline-none text-slate-200"
                   />
                 </div>
@@ -234,26 +426,22 @@ export default function IndochinePrivateLanding() {
               </div>
 
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">Travel Corridor of Interest</label>
-                <select 
+                <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">Selected Corridor</label>
+                <input 
+                  type="text"
                   value={formData.corridor}
                   onChange={(e) => setFormData({...formData, corridor: e.target.value})}
-                  className="w-full text-xs p-3 rounded-lg bg-[#07080A] border border-white/10 focus:border-[#C5A880] focus:outline-none text-slate-200"
-                >
-                  <option value="vn-to-europe">Vietnam to Europe (France, Switzerland, UK, Italy)</option>
-                  <option value="vn-to-us">Vietnam to United States (California, New York, Education Scouting)</option>
-                  <option value="us-to-vn">United States / Global to Vietnam Bespoke Inbound</option>
-                  <option value="bespoke">Multi-Destination Global Charter</option>
-                </select>
+                  className="w-full text-xs p-3 rounded-lg bg-[#07080A] border border-white/10 focus:border-[#C5A880] focus:outline-none text-[#C5A880] font-medium"
+                />
               </div>
 
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">Preliminary Scope & Preferences</label>
+                <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">Family Scope, Dietary & Access Specifics</label>
                 <textarea 
                   rows={3}
                   value={formData.notes}
                   onChange={(e) => setFormData({...formData, notes: e.target.value})}
-                  placeholder="Estimated party size, multi-generational needs, or specific access requests..."
+                  placeholder="Party size, university scouting targets, EB-5 projects of interest, or elder palate requirements..."
                   className="w-full text-xs p-3 rounded-lg bg-[#07080A] border border-white/10 focus:border-[#C5A880] focus:outline-none text-slate-200"
                 />
               </div>
@@ -273,7 +461,7 @@ export default function IndochinePrivateLanding() {
       <footer className="py-12 px-6 border-t border-white/5 text-center text-slate-500 text-xs space-y-3">
         <p className="tracking-widest uppercase text-[#C5A880] font-serif">Indochine Private Travel Office</p>
         <p className="text-[11px] max-w-md mx-auto">
-          Operating out of Los Angeles, California and Ho Chi Minh City, Vietnam. All rights reserved.
+          Direct Desks in Los Angeles, California, Munich, Germany and Ho Chi Minh City, Vietnam. All rights reserved.
         </p>
       </footer>
     </div>
