@@ -1,3 +1,5 @@
+//File: src/app/page.tsx
+
 'use client';
 
 import React, { useState } from 'react';
@@ -23,7 +25,7 @@ import {
 
 interface TourCorridor {
   id: string;
-  region: 'west-coast' | 'east-coast' | 'europe';
+  region: 'vietnam-inbound' | 'west-coast' | 'east-coast' | 'europe';
   title: string;
   subtitle: string;
   objective: string;
@@ -43,11 +45,11 @@ interface ExoticCollection {
 }
 
 export default function IndochinePrivateLanding() {
-  const [activeTab, setActiveTab] = useState<'west-coast' | 'east-coast' | 'europe'>('west-coast');
+  const [activeTab, setActiveTab] = useState<'vietnam-inbound' | 'west-coast' | 'east-coast' | 'europe'>('vietnam-inbound');
   const [formData, setFormData] = useState({
     name: '',
     phoneOrZalo: '',
-    corridor: 'Silicon Valley Vanguard & Elite Academics (West Coast)',
+    corridor: 'The Emerald Karsts & Private Fleet Charter (Vietnam Inbound)',
     notes: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -55,7 +57,65 @@ export default function IndochinePrivateLanding() {
   const [errorMsg, setErrorMsg] = useState('');
 
   const tours: TourCorridor[] = [
-    // West Coast
+    // Vietnam Inbound (4)
+    {
+      id: 'vn-1',
+      region: 'vietnam-inbound',
+      title: 'The Emerald Karsts & Private Fleet Charter',
+      subtitle: 'Hanoi • Lan Ha Bay • Ninh Binh',
+      objective: 'Private Yachting & Cultural Solitude',
+      badge: 'Northern Vietnam',
+      highlights: [
+        'Airside VIP tarmac arrival at Noi Bai (HAN) with Mercedes-Maybach transfer to Capella Hanoi or Sofitel Metropole',
+        'Full-vessel private luxury yacht buyout in secluded Lan Ha Bay with private helicopter aerial tour',
+        'Private evening acoustic recital at Hanoi Opera House & Michelin tasting at Hibana by Koki'
+      ],
+      protocol: 'VIP Fast-Track & Private Aviation'
+    },
+    {
+      id: 'vn-2',
+      region: 'vietnam-inbound',
+      title: 'The Sovereign Coastline & Cliffside Sanctuary',
+      subtitle: 'Ninh Thuận • Phú Yên • Cam Ranh',
+      objective: 'Ultra-Luxury Villa Buyout & Wellness',
+      badge: 'South-Central Coast',
+      highlights: [
+        'Private ocean-pool residence buyout at Amanoi and Zannier Hotels Bãi San Hô with dedicated butler',
+        'Private speedboat charters to untouched coral coves and cliffside sunset dining with personal sommelier',
+        'Bespoke holistic wellness and restorative spa rituals inside private lakeside pavilions'
+      ],
+      protocol: 'Complete Estate Discretion'
+    },
+    {
+      id: 'vn-3',
+      region: 'vietnam-inbound',
+      title: 'Imperial Heritage & Royal Citadel Immersion',
+      subtitle: 'Huế • Hội An • Mỹ Sơn Sanctuary',
+      objective: 'Royal History & Artisanal Ateliers',
+      badge: 'Central Heritage',
+      highlights: [
+        'After-hours private lantern-lit walkthrough of the Imperial City of Huế led by a senior royal historian',
+        'Private antique wooden riverboat dinner on the Perfume River with live royal court musicians',
+        'Beachfront villa stay at Four Seasons The Nam Hai with private master silk & tailoring studio visits'
+      ],
+      protocol: 'Curator-Led Private Access'
+    },
+    {
+      id: 'vn-4',
+      region: 'vietnam-inbound',
+      title: 'Frontier Expedition: Sơn Đoòng & Southern Titans',
+      subtitle: 'Quảng Bình • Ho Chi Minh City • Mekong Delta',
+      objective: 'Rare Expedition & Commercial Briefings',
+      badge: 'Expedition & Commerce',
+      highlights: [
+        'Priority permit orchestration and private helicopter logistics for Sơn Đoòng Cave (capped at 1,000/yr)',
+        'Executive briefings in Ho Chi Minh City paired with private art collector studio visits & Anan Saigon dining',
+        'Private luxury river cruiser charter through secluded Mekong Delta waterways'
+      ],
+      protocol: 'Helicopter & Executive Security'
+    },
+
+    // U.S. West Coast (4)
     {
       id: 'west-1',
       region: 'west-coast',
@@ -113,7 +173,7 @@ export default function IndochinePrivateLanding() {
       protocol: 'Floatplane & Executive Access'
     },
 
-    // East Coast
+    // U.S. East Coast (4)
     {
       id: 'east-1',
       region: 'east-coast',
@@ -171,20 +231,62 @@ export default function IndochinePrivateLanding() {
       protocol: 'Yacht Charter & Waterfront Discretion'
     },
 
-    // Europe
+    // Europe & Global (4)
     {
       id: 'eu-1',
       region: 'europe',
       title: 'Old World Prestige & Haute Couture',
       subtitle: 'Paris • French Riviera • Monaco',
       objective: 'Curator Access & Haute Horlogerie',
-      badge: 'Western Europe',
+      badge: 'France & Monaco',
       highlights: [
         'Airside VIP tarmac escort (Salon 200) directly to Cheval Blanc Paris with in-suite herbal recovery service',
         'After-hours private walkthrough of the Louvre or Musée d’Orsay led by a senior curator',
         'Supercar coastal rally from Monaco through the Corniches to Saint-Jean-Cap-Ferrat private villa'
       ],
       protocol: 'Closed-Doors European Grand Tour'
+    },
+    {
+      id: 'eu-2',
+      region: 'europe',
+      title: 'Alpine Sovereignty & Swiss Watchmaking',
+      subtitle: 'Geneva • Vallée de Joux • St. Moritz • Zurich',
+      objective: 'Haute Horlogerie & Private Banking',
+      badge: 'Switzerland',
+      highlights: [
+        'Private helicopter transfers between Geneva and Vallée de Joux for bench visits with master watchmakers',
+        'Confidential wealth management & family office introductory briefings in Zurich',
+        'Private lakeside suite buyout at Badrutt’s Palace St. Moritz with private alpine rail car & ski concierge'
+      ],
+      protocol: 'Helicopter & Swiss Discretion'
+    },
+    {
+      id: 'eu-3',
+      region: 'europe',
+      title: 'Italian Renaissance, Supercars & Tuscan Estates',
+      subtitle: 'Milan • Lake Como • Maranello • Tuscany',
+      objective: 'Atelier Craft, Track Testing & Wine Estates',
+      badge: 'Italy',
+      highlights: [
+        'Private vintage Riva Aquarama boat charter on Lake Como with private villa buyout at Villa d’Este',
+        'Closed-door factory walkthrough and private track session in Maranello with former test drivers',
+        'Medieval Tuscan castle buyout with private white truffle hunting and Michelin chef dining'
+      ],
+      protocol: 'Private Aviation & Estate Buyout'
+    },
+    {
+      id: 'eu-4',
+      region: 'europe',
+      title: 'British Heritage, Royal Palaces & Scottish Highlands',
+      subtitle: 'London • Oxford • St Andrews • Scottish Highlands',
+      objective: 'Royal Access, Academics & Championship Golf',
+      badge: 'United Kingdom',
+      highlights: [
+        'After-hours private viewing of the Crown Jewels at the Tower of London & Mayfair bespoke tailoring',
+        'Private alumni-led admissions walks at Oxford University and leading British boarding schools',
+        'Private jet to Scotland for St Andrews Old Course tee times, private castle stay & rare whisky cask tasting'
+      ],
+      protocol: 'Royal Protocol & Private Jet'
     }
   ];
 
@@ -245,15 +347,26 @@ export default function IndochinePrivateLanding() {
 
   const filteredTours = tours.filter(tour => tour.region === activeTab);
 
+  const getRegionLabel = (tab: typeof activeTab) => {
+    switch (tab) {
+      case 'vietnam-inbound': return 'Vietnam Inbound';
+      case 'west-coast': return 'U.S. West Coast';
+      case 'east-coast': return 'U.S. East Coast';
+      case 'europe': return 'Europe & Global';
+    }
+  };
+
   const handleSelectToCustomize = (selectionTitle: string, type: 'Corridor' | 'Private Dossier') => {
     setSubmitted(false);
     setErrorMsg('');
     setFormData(prev => ({
       ...prev,
-      corridor: `${selectionTitle} (${type})`,
+      corridor: type === 'Private Dossier'
+        ? `${selectionTitle} (Private Dossier)`
+        : `${selectionTitle} (${getRegionLabel(activeTab)})`,
       notes: type === 'Private Dossier'
         ? `Requesting confidential availability and pricing dossier for "${selectionTitle}".`
-        : `Inquiry to customize the "${selectionTitle}" corridor for our family.`
+        : `Inquiry to customize the "${selectionTitle}" corridor for our party.`
     }));
     const element = document.getElementById('dispatch');
     if (element) {
@@ -328,7 +441,7 @@ export default function IndochinePrivateLanding() {
           </h2>
           
           <p className="text-base md:text-lg text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
-            Uncompromised privacy, closed-doors access, university and enterprise scouting, and culturally attuned multi-generational comfort.
+            Uncompromised privacy, closed-doors access, private aviation & yachting, and culturally attuned multi-generational stewardship.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -336,7 +449,7 @@ export default function IndochinePrivateLanding() {
               href="#corridors-section"
               className="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[#C5A880] text-black font-semibold text-xs uppercase tracking-wider hover:bg-[#D4B791] transition-all flex items-center justify-center gap-2"
             >
-              Explore Signature Corridors <ArrowRight className="w-4 h-4" />
+              Explore 16 Signature Corridors <ArrowRight className="w-4 h-4" />
             </a>
             <a 
               href="#trophy-collections"
@@ -354,12 +467,12 @@ export default function IndochinePrivateLanding() {
           <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
             <GraduationCap className="w-6 h-6 text-[#C5A880]" />
             <h4 className="text-sm font-semibold text-white">Academic Placement</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">Private alumni tours of Ivy League, Stanford, UCLA, and elite boarding school campuses.</p>
+            <p className="text-xs text-slate-400 leading-relaxed">Private alumni tours of Ivy League, Oxford, Stanford, UCLA, and elite boarding schools.</p>
           </div>
           <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
             <Building2 className="w-6 h-6 text-[#C5A880]" />
             <h4 className="text-sm font-semibold text-white">Enterprise Salons</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">Executive access to Silicon Valley hubs, AI facilities, and Wall Street private salons.</p>
+            <p className="text-xs text-slate-400 leading-relaxed">Executive access to Silicon Valley hubs, Swiss watchmakers, and bilateral commerce.</p>
           </div>
           <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
             <TrendingUp className="w-6 h-6 text-[#C5A880]" />
@@ -369,26 +482,36 @@ export default function IndochinePrivateLanding() {
           <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
             <Utensils className="w-6 h-6 text-[#C5A880]" />
             <h4 className="text-sm font-semibold text-white">The Palate Protocol</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">Dedicated culinary staff providing hot broths and elder dietary comfort on demand.</p>
+            <p className="text-xs text-slate-400 leading-relaxed">Dedicated culinary staff providing hot broths, Michelin dining, and elder dietary comfort.</p>
           </div>
         </div>
       </section>
 
-      {/* Interactive 8 Tours / Corridors Section */}
+      {/* Interactive Corridors Section */}
       <section id="corridors-section" className="py-20 px-6 max-w-6xl mx-auto space-y-12 border-b border-white/5">
         <div className="text-center space-y-3">
-          <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">Tailored Foundations</span>
+          <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">Bilateral Foundations</span>
           <h3 className="text-3xl md:text-4xl font-serif text-white">Signature Regional Corridors</h3>
           <p className="text-xs text-slate-400 max-w-xl mx-auto">
-            Choose a baseline itinerary for your family. Each journey is customized end-to-end by your dedicated Senior Director.
+            Select a baseline journey—whether visiting Vietnam from abroad or traveling from Vietnam to the U.S. and Europe. Each itinerary is tailored end-to-end by your Senior Director.
           </p>
 
           {/* Tab Selector */}
           <div className="pt-6 flex justify-center">
-            <div className="inline-flex p-1.5 rounded-xl bg-[#0D0F12] border border-white/10 space-x-2">
+            <div className="inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-xl bg-[#0D0F12] border border-white/10">
+              <button
+                onClick={() => setActiveTab('vietnam-inbound')}
+                className={`px-4 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                  activeTab === 'vietnam-inbound'
+                    ? 'bg-[#C5A880] text-black shadow-lg'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Vietnam Inbound (4)
+              </button>
               <button
                 onClick={() => setActiveTab('west-coast')}
-                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
                   activeTab === 'west-coast'
                     ? 'bg-[#C5A880] text-black shadow-lg'
                     : 'text-slate-400 hover:text-white'
@@ -398,7 +521,7 @@ export default function IndochinePrivateLanding() {
               </button>
               <button
                 onClick={() => setActiveTab('east-coast')}
-                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
                   activeTab === 'east-coast'
                     ? 'bg-[#C5A880] text-black shadow-lg'
                     : 'text-slate-400 hover:text-white'
@@ -408,13 +531,13 @@ export default function IndochinePrivateLanding() {
               </button>
               <button
                 onClick={() => setActiveTab('europe')}
-                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
                   activeTab === 'europe'
                     ? 'bg-[#C5A880] text-black shadow-lg'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                Europe & Global
+                Europe & Global (4)
               </button>
             </div>
           </div>
