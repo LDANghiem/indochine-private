@@ -4,11 +4,7 @@ import React, { useState } from 'react';
 import { 
   ShieldCheck, 
   Send, 
-  Plane, 
   Utensils, 
-  Key, 
-  Compass, 
-  Lock, 
   ArrowRight, 
   CheckCircle2, 
   Sparkles,
@@ -16,7 +12,13 @@ import {
   Building2,
   TrendingUp,
   MapPin,
-  ChevronRight
+  ChevronRight,
+  Trophy,
+  HeartPulse,
+  MountainSnow,
+  Watch,
+  Loader2,
+  AlertCircle
 } from 'lucide-react';
 
 interface TourCorridor {
@@ -30,16 +32,27 @@ interface TourCorridor {
   protocol: string;
 }
 
+interface ExoticCollection {
+  id: string;
+  category: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  items: string[];
+  icon: React.ElementType;
+}
+
 export default function IndochinePrivateLanding() {
   const [activeTab, setActiveTab] = useState<'west-coast' | 'east-coast' | 'europe'>('west-coast');
-  const [selectedTour, setSelectedTour] = useState<string>('Silicon Valley Vanguard & Elite Academics');
   const [formData, setFormData] = useState({
     name: '',
     phoneOrZalo: '',
     corridor: 'Silicon Valley Vanguard & Elite Academics (West Coast)',
     notes: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const tours: TourCorridor[] = [
     // West Coast
@@ -175,14 +188,72 @@ export default function IndochinePrivateLanding() {
     }
   ];
 
+  const exoticCollections: ExoticCollection[] = [
+    {
+      id: 'trophy-events',
+      category: 'Spectacle & Paddock Access',
+      title: 'Trophy Events & Paddock Suites',
+      subtitle: 'Monaco • Las Vegas • Wimbledon • Augusta',
+      description: 'Beyond standard VIP tickets. Private trackside berths, team garage access, and championship suites arranged through private allocations.',
+      items: [
+        'Formula 1 Monaco Grand Prix superyacht berth in Port Hercule & Paddock Club garage walkthroughs',
+        'Wimbledon Debenture center-court hospitality & The Masters (Augusta) private estate buyouts',
+        'Paris & Milan Fashion Week front-row invitations with private atelier fittings'
+      ],
+      icon: Trophy
+    },
+    {
+      id: 'alpine-longevity',
+      category: 'Executive Vitality',
+      title: 'Swiss Longevity & Medical Sanctuaries',
+      subtitle: 'Lake Geneva • St. Moritz • Merano',
+      description: 'Restorative cellular longevity, comprehensive preventative diagnostics, and discreet wellness retreats at Europe’s premier medical clinics.',
+      items: [
+        'Private multi-day cellular revitalization programs at Clinique La Prairie & Chenot Palace',
+        'Dedicated bilingual medical liaison & confidential clinical dossier coordination',
+        'Private helicopter transfers from Zurich/Geneva directly to alpine lakeside suites'
+      ],
+      icon: HeartPulse
+    },
+    {
+      id: 'wilderness-arctic',
+      category: 'Extreme Solitude',
+      title: 'Arctic Expeditions & Wilderness Buyouts',
+      subtitle: 'Alaska • Amangiri Utah • Finnish Lapland',
+      description: 'Complete buyouts of remote, untouched landscapes with dedicated aviation, expedition vessels, and private culinary teams.',
+      items: [
+        'Alaska private expedition yacht charter with onboard helicopter for untouched glacier heli-skiing',
+        'Private jet into Utah/Wyoming red-rock sanctuaries (Amangiri) with private astronomers',
+        'Finnish Lapland private glass-igloo estate & private icebreaker ship charter under the Aurora'
+      ],
+      icon: MountainSnow
+    },
+    {
+      id: 'collector-pilgrimages',
+      category: 'Connoisseur Access',
+      title: 'Haute Horlogerie & First-Growth Pilgrimages',
+      subtitle: 'Vallée de Joux • Bordeaux • St Andrews',
+      description: 'Rare behind-the-scenes access tailored for serious timepiece collectors, fine wine investors, and championship golfers.',
+      items: [
+        'Helicopter transfers to Vallée de Joux for private bench sessions with independent Swiss master watchmakers',
+        'Bordeaux Premier Grand Cru Classé private château harvest dinners & custom barrel blending',
+        'Guaranteed tee times at St Andrews Old Course & Pebble Beach with private whisky cask tastings'
+      ],
+      icon: Watch
+    }
+  ];
+
   const filteredTours = tours.filter(tour => tour.region === activeTab);
 
-  const handleSelectTourToCustomize = (tourTitle: string) => {
-    setSelectedTour(tourTitle);
+  const handleSelectToCustomize = (selectionTitle: string, type: 'Corridor' | 'Private Dossier') => {
+    setSubmitted(false);
+    setErrorMsg('');
     setFormData(prev => ({
       ...prev,
-      corridor: `${tourTitle} (${activeTab === 'west-coast' ? 'West Coast' : activeTab === 'east-coast' ? 'East Coast' : 'Europe'})`,
-      notes: `Inquiry to customize the "${tourTitle}" corridor for our family.`
+      corridor: `${selectionTitle} (${type})`,
+      notes: type === 'Private Dossier'
+        ? `Requesting confidential availability and pricing dossier for "${selectionTitle}".`
+        : `Inquiry to customize the "${selectionTitle}" corridor for our family.`
     }));
     const element = document.getElementById('dispatch');
     if (element) {
@@ -190,10 +261,33 @@ export default function IndochinePrivateLanding() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.phoneOrZalo) return;
-    setSubmitted(true);
+
+    setIsSubmitting(true);
+    setErrorMsg('');
+
+    try {
+      const response = await fetch('/api/inquire', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Unable to dispatch inquiry.');
+      }
+
+      setSubmitted(true);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Connection error. Please try again.';
+      setErrorMsg(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -211,8 +305,8 @@ export default function IndochinePrivateLanding() {
             </div>
           </div>
           <div className="flex items-center space-x-6 text-xs">
-            <a href="#corridors-section" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">Curated Corridors</a>
-            <a href="#palate" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">The Palate Protocol</a>
+            <a href="#corridors-section" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">Regional Corridors</a>
+            <a href="#trophy-collections" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">Trophy & Exotic</a>
             <a href="#dispatch" className="px-4 py-2 rounded-full border border-[#C5A880]/40 bg-[#C5A880]/10 text-[#C5A880] hover:bg-[#C5A880] hover:text-black transition-all font-medium">
               Private Desk
             </a>
@@ -242,13 +336,13 @@ export default function IndochinePrivateLanding() {
               href="#corridors-section"
               className="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[#C5A880] text-black font-semibold text-xs uppercase tracking-wider hover:bg-[#D4B791] transition-all flex items-center justify-center gap-2"
             >
-              Explore 8 U.S. Corridors <ArrowRight className="w-4 h-4" />
+              Explore Signature Corridors <ArrowRight className="w-4 h-4" />
             </a>
             <a 
-              href="#dispatch"
+              href="#trophy-collections"
               className="w-full sm:w-auto px-8 py-3.5 rounded-lg border border-white/10 bg-white/5 text-slate-300 font-medium text-xs uppercase tracking-wider hover:bg-white/10 transition-all"
             >
-              Inquire With Senior Director
+              View Exotic & Trophy Dossiers
             </a>
           </div>
         </div>
@@ -281,7 +375,7 @@ export default function IndochinePrivateLanding() {
       </section>
 
       {/* Interactive 8 Tours / Corridors Section */}
-      <section id="corridors-section" className="py-20 px-6 max-w-6xl mx-auto space-y-12">
+      <section id="corridors-section" className="py-20 px-6 max-w-6xl mx-auto space-y-12 border-b border-white/5">
         <div className="text-center space-y-3">
           <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">Tailored Foundations</span>
           <h3 className="text-3xl md:text-4xl font-serif text-white">Signature Regional Corridors</h3>
@@ -294,7 +388,7 @@ export default function IndochinePrivateLanding() {
             <div className="inline-flex p-1.5 rounded-xl bg-[#0D0F12] border border-white/10 space-x-2">
               <button
                 onClick={() => setActiveTab('west-coast')}
-                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all ${
+                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
                   activeTab === 'west-coast'
                     ? 'bg-[#C5A880] text-black shadow-lg'
                     : 'text-slate-400 hover:text-white'
@@ -304,7 +398,7 @@ export default function IndochinePrivateLanding() {
               </button>
               <button
                 onClick={() => setActiveTab('east-coast')}
-                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all ${
+                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
                   activeTab === 'east-coast'
                     ? 'bg-[#C5A880] text-black shadow-lg'
                     : 'text-slate-400 hover:text-white'
@@ -314,7 +408,7 @@ export default function IndochinePrivateLanding() {
               </button>
               <button
                 onClick={() => setActiveTab('europe')}
-                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all ${
+                className={`px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all cursor-pointer ${
                   activeTab === 'europe'
                     ? 'bg-[#C5A880] text-black shadow-lg'
                     : 'text-slate-400 hover:text-white'
@@ -368,7 +462,7 @@ export default function IndochinePrivateLanding() {
 
               <div className="pt-4 border-t border-white/5">
                 <button
-                  onClick={() => handleSelectTourToCustomize(tour.title)}
+                  onClick={() => handleSelectToCustomize(tour.title, 'Corridor')}
                   className="w-full py-3 rounded-lg bg-white/5 hover:bg-[#C5A880] text-slate-200 hover:text-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer border border-white/10 hover:border-[#C5A880]"
                 >
                   Customize This Corridor <ArrowRight className="w-3.5 h-3.5" />
@@ -376,6 +470,69 @@ export default function IndochinePrivateLanding() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Bespoke Seasonal & Trophy Collections */}
+      <section id="trophy-collections" className="py-20 px-6 max-w-6xl mx-auto space-y-12">
+        <div className="text-center space-y-3">
+          <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">Rare & Money-Can’t-Buy Access</span>
+          <h3 className="text-3xl md:text-4xl font-serif text-white">Bespoke Seasonal & Trophy Collections</h3>
+          <p className="text-xs text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            For milestones, collectors, and families seeking extraordinary global access—from Formula 1 Paddock berths and Swiss longevity clinics to Arctic icebreaker charters.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {exoticCollections.map((collection) => {
+            const IconComponent = collection.icon;
+            return (
+              <div 
+                key={collection.id}
+                className="p-8 rounded-2xl bg-gradient-to-b from-[#0D0F12] to-[#090A0D] border border-[#C5A880]/20 hover:border-[#C5A880]/60 transition-all flex flex-col justify-between space-y-6"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className="p-2.5 rounded-lg bg-[#16191F] border border-[#C5A880]/30 text-[#C5A880]">
+                        <IconComponent className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <span className="text-[10px] uppercase tracking-widest text-[#C5A880] font-semibold block">{collection.category}</span>
+                        <h4 className="text-lg font-serif text-white">{collection.title}</h4>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#C5A880]" /> {collection.subtitle}
+                  </p>
+
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    {collection.description}
+                  </p>
+
+                  <div className="space-y-2 pt-2 border-t border-white/5">
+                    {collection.items.map((item, idx) => (
+                      <div key={idx} className="flex items-start space-x-2.5 text-xs text-slate-400">
+                        <ChevronRight className="w-3.5 h-3.5 text-[#C5A880] flex-shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    onClick={() => handleSelectToCustomize(collection.title, 'Private Dossier')}
+                    className="w-full py-3 rounded-lg bg-[#C5A880]/10 hover:bg-[#C5A880] text-[#C5A880] hover:text-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer border border-[#C5A880]/30"
+                  >
+                    Request Private Dossier <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -391,12 +548,18 @@ export default function IndochinePrivateLanding() {
           </div>
 
           {submitted ? (
-            <div className="p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-center space-y-3 animate-fadeIn">
+            <div className="p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-center space-y-3">
               <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
-              <h4 className="text-base font-medium text-white">Inquiry Received with Complete Discretion</h4>
+              <h4 className="text-base font-medium text-white">Inquiry Dispatched with Complete Discretion</h4>
               <p className="text-xs text-slate-300">
-                A Senior Director will contact your secure line within 4 hours to begin tailoring your journey.
+                Our Senior Director has been alerted and will reach out via your designated secure line within 4 hours.
               </p>
+              <button
+                onClick={() => setSubmitted(false)}
+                className="mt-2 text-xs text-[#C5A880] underline hover:text-white cursor-pointer"
+              >
+                Submit another request
+              </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -426,7 +589,7 @@ export default function IndochinePrivateLanding() {
               </div>
 
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">Selected Corridor</label>
+                <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">Selected Corridor or Trophy Dossier</label>
                 <input 
                   type="text"
                   value={formData.corridor}
@@ -446,11 +609,27 @@ export default function IndochinePrivateLanding() {
                 />
               </div>
 
+              {errorMsg && (
+                <div className="p-3 rounded-lg bg-red-950/50 border border-red-500/40 text-red-300 text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  <span>{errorMsg}</span>
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="w-full py-3.5 bg-[#C5A880] hover:bg-[#D4B791] text-black font-semibold text-xs uppercase tracking-widest rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+                disabled={isSubmitting}
+                className="w-full py-3.5 bg-[#C5A880] hover:bg-[#D4B791] disabled:opacity-60 text-black font-semibold text-xs uppercase tracking-widest rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5" /> Submit Confidential Inquiry
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" /> Encrypting & Dispatching...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-3.5 h-3.5" /> Submit Confidential Inquiry
+                  </>
+                )}
               </button>
             </form>
           )}
@@ -461,7 +640,7 @@ export default function IndochinePrivateLanding() {
       <footer className="py-12 px-6 border-t border-white/5 text-center text-slate-500 text-xs space-y-3">
         <p className="tracking-widest uppercase text-[#C5A880] font-serif">Indochine Private Travel Office</p>
         <p className="text-[11px] max-w-md mx-auto">
-          Direct Desks in Los Angeles, California, Munich, Germany and Ho Chi Minh City, Vietnam. All rights reserved.
+          Direct Desks in Los Angeles, California and Ho Chi Minh City, Vietnam. All rights reserved.
         </p>
       </footer>
     </div>
