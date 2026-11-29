@@ -15,10 +15,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const receiverEmail = process.env.INQUIRY_RECEIVER_EMAIL || 'onboarding@resend.dev';
+    const receiverEmail = process.env.INQUIRY_RECEIVER_EMAIL || 'luu.a.nghiem@gmail.com';
 
     const { data, error } = await resend.emails.send({
-      from: 'Indochine Private Desk <onboarding@resend.dev>',
+      from: 'Indochine Private Desk <concierge@indochineprivate.com>',
       to: [receiverEmail],
       subject: `[VIP INQUIRY] ${name} — ${corridor}`,
       html: `
