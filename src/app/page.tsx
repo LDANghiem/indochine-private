@@ -47,6 +47,8 @@ interface ExoticCollection {
   icon: React.ElementType;
 }
 
+const t = (str: string) => str.normalize('NFC');
+
 export default function IndochinePrivateLanding() {
   const [lang, setLang] = useState<Lang>('en');
   const [activeTab, setActiveTab] = useState<'vietnam-inbound' | 'west-coast' | 'east-coast' | 'europe'>('vietnam-inbound');
@@ -534,7 +536,7 @@ export default function IndochinePrivateLanding() {
       region: 'east-coast',
       title: {
         en: 'Capital Power & Mid-Atlantic Diplomacy',
-        vi: 'Thủ Đô Quyền Lực & Ngoai Giao Trung Đại Tây Dương'
+        vi: 'Thủ Đô Quyền Lực & Ngoại Giao Trung Đại Tây Dương'
       },
       subtitle: {
         en: 'Washington D.C. • Georgetown • Middleburg, VA',
@@ -894,18 +896,19 @@ export default function IndochinePrivateLanding() {
   const handleSelectToCustomize = (selectionTitle: string, type: 'Corridor' | 'Private Dossier') => {
     setSubmitted(false);
     setErrorMsg('');
+    const cleanTitle = t(selectionTitle);
     setFormData(prev => ({
       ...prev,
-      corridor: type === 'Private Dossier'
-        ? `${selectionTitle} (${lang === 'vi' ? 'Hồ Sơ Mật' : 'Private Dossier'})`
-        : `${selectionTitle} (${getRegionLabel(activeTab)})`,
-      notes: lang === 'vi'
+      corridor: t(type === 'Private Dossier'
+        ? `${cleanTitle} (${lang === 'vi' ? 'Hồ Sơ Mật' : 'Private Dossier'})`
+        : `${cleanTitle} (${getRegionLabel(activeTab)})`),
+      notes: t(lang === 'vi'
         ? (type === 'Private Dossier'
-            ? `Yêu cầu gửi hồ sơ mật về lịch trình và chi phí cho "${selectionTitle}".`
-            : `Yêu cầu tư vấn thiết kế riêng hành trình "${selectionTitle}" cho gia đình.`)
+            ? `Yêu cầu gửi hồ sơ mật về lịch trình và chi phí cho "${cleanTitle}".`
+            : `Yêu cầu tư vấn thiết kế riêng hành trình "${cleanTitle}" cho gia đình.`)
         : (type === 'Private Dossier'
-            ? `Requesting confidential availability and pricing dossier for "${selectionTitle}".`
-            : `Inquiry to customize the "${selectionTitle}" corridor for our party.`)
+            ? `Requesting confidential availability and pricing dossier for "${cleanTitle}".`
+            : `Inquiry to customize the "${cleanTitle}" corridor for our party.`))
     }));
     const element = document.getElementById('dispatch');
     if (element) {
@@ -955,13 +958,13 @@ export default function IndochinePrivateLanding() {
               <ShieldCheck className="h-4 w-4 text-[#C5A880]" />
             </div>
             <div>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-[#C5A880] font-semibold block">{ui.officeTag}</span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#C5A880] font-semibold block">{t(ui.officeTag)}</span>
               <h1 className="text-sm font-serif tracking-wide text-slate-100">INDOCHINE PRIVATE</h1>
             </div>
           </div>
           <div className="flex items-center space-x-4 md:space-x-6 text-xs">
-            <a href="#corridors-section" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">{ui.navCorridors}</a>
-            <a href="#trophy-collections" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">{ui.navTrophy}</a>
+            <a href="#corridors-section" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">{t(ui.navCorridors)}</a>
+            <a href="#trophy-collections" className="hidden md:inline-block text-slate-400 hover:text-[#C5A880] transition-colors">{t(ui.navTrophy)}</a>
             
             {/* Bilingual Toggle */}
             <div className="inline-flex items-center rounded-full border border-white/10 bg-[#16191F] p-0.5">
@@ -979,12 +982,12 @@ export default function IndochinePrivateLanding() {
                   lang === 'vi' ? 'bg-[#C5A880] text-black' : 'text-slate-400 hover:text-white'
                 }`}
               >
-                TIẾNG VIỆT
+                {t('TIẾNG VIỆT')}
               </button>
             </div>
 
             <a href="#dispatch" className="hidden sm:inline-block px-4 py-2 rounded-full border border-[#C5A880]/40 bg-[#C5A880]/10 text-[#C5A880] hover:bg-[#C5A880] hover:text-black transition-all font-medium">
-              {ui.navDesk}
+              {t(ui.navDesk)}
             </a>
           </div>
         </div>
@@ -996,15 +999,15 @@ export default function IndochinePrivateLanding() {
         
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#C5A880]/30 bg-[#C5A880]/5 text-[#C5A880] text-xs uppercase tracking-widest">
-            <Sparkles className="w-3.5 h-3.5" /> {ui.heroBadge}
+            <Sparkles className="w-3.5 h-3.5" /> {t(ui.heroBadge)}
           </div>
           
           <h2 className="text-4xl md:text-6xl font-serif text-white tracking-tight leading-tight">
-            {ui.heroTitle}
+            {t(ui.heroTitle)}
           </h2>
           
           <p className="text-base md:text-lg text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
-            {ui.heroSub}
+            {t(ui.heroSub)}
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -1012,13 +1015,13 @@ export default function IndochinePrivateLanding() {
               href="#corridors-section"
               className="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[#C5A880] text-black font-semibold text-xs uppercase tracking-wider hover:bg-[#D4B791] transition-all flex items-center justify-center gap-2"
             >
-              {ui.heroCta1} <ArrowRight className="w-4 h-4" />
+              {t(ui.heroCta1)} <ArrowRight className="w-4 h-4" />
             </a>
             <a 
               href="#trophy-collections"
               className="w-full sm:w-auto px-8 py-3.5 rounded-lg border border-white/10 bg-white/5 text-slate-300 font-medium text-xs uppercase tracking-wider hover:bg-white/10 transition-all"
             >
-              {ui.heroCta2}
+              {t(ui.heroCta2)}
             </a>
           </div>
         </div>
@@ -1029,23 +1032,23 @@ export default function IndochinePrivateLanding() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
             <GraduationCap className="w-6 h-6 text-[#C5A880]" />
-            <h4 className="text-sm font-semibold text-white">{ui.pillar1Title}</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">{ui.pillar1Desc}</p>
+            <h4 className="text-sm font-semibold text-white">{t(ui.pillar1Title)}</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">{t(ui.pillar1Desc)}</p>
           </div>
           <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
             <Building2 className="w-6 h-6 text-[#C5A880]" />
-            <h4 className="text-sm font-semibold text-white">{ui.pillar2Title}</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">{ui.pillar2Desc}</p>
+            <h4 className="text-sm font-semibold text-white">{t(ui.pillar2Title)}</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">{t(ui.pillar2Desc)}</p>
           </div>
           <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
             <TrendingUp className="w-6 h-6 text-[#C5A880]" />
-            <h4 className="text-sm font-semibold text-white">{ui.pillar3Title}</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">{ui.pillar3Desc}</p>
+            <h4 className="text-sm font-semibold text-white">{t(ui.pillar3Title)}</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">{t(ui.pillar3Desc)}</p>
           </div>
           <div className="p-6 rounded-xl bg-[#0D0F12] border border-white/5 space-y-3">
             <Utensils className="w-6 h-6 text-[#C5A880]" />
-            <h4 className="text-sm font-semibold text-white">{ui.pillar4Title}</h4>
-            <p className="text-xs text-slate-400 leading-relaxed">{ui.pillar4Desc}</p>
+            <h4 className="text-sm font-semibold text-white">{t(ui.pillar4Title)}</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">{t(ui.pillar4Desc)}</p>
           </div>
         </div>
       </section>
@@ -1053,10 +1056,10 @@ export default function IndochinePrivateLanding() {
       {/* Interactive Corridors Section */}
       <section id="corridors-section" className="py-20 px-6 max-w-6xl mx-auto space-y-12 border-b border-white/5">
         <div className="text-center space-y-3">
-          <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">{ui.corridorsEyebrow}</span>
-          <h3 className="text-3xl md:text-4xl font-serif text-white">{ui.corridorsTitle}</h3>
+          <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">{t(ui.corridorsEyebrow)}</span>
+          <h3 className="text-3xl md:text-4xl font-serif text-white">{t(ui.corridorsTitle)}</h3>
           <p className="text-xs text-slate-400 max-w-xl mx-auto">
-            {ui.corridorsSub}
+            {t(ui.corridorsSub)}
           </p>
 
           {/* Tab Selector */}
@@ -1070,7 +1073,7 @@ export default function IndochinePrivateLanding() {
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                {ui.tabVn}
+                {t(ui.tabVn)}
               </button>
               <button
                 onClick={() => setActiveTab('west-coast')}
@@ -1080,7 +1083,7 @@ export default function IndochinePrivateLanding() {
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                {ui.tabWest}
+                {t(ui.tabWest)}
               </button>
               <button
                 onClick={() => setActiveTab('east-coast')}
@@ -1090,7 +1093,7 @@ export default function IndochinePrivateLanding() {
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                {ui.tabEast}
+                {t(ui.tabEast)}
               </button>
               <button
                 onClick={() => setActiveTab('europe')}
@@ -1100,7 +1103,7 @@ export default function IndochinePrivateLanding() {
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                {ui.tabEu}
+                {t(ui.tabEu)}
               </button>
             </div>
           </div>
@@ -1116,31 +1119,31 @@ export default function IndochinePrivateLanding() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono text-[#C5A880] bg-[#C5A880]/10 border border-[#C5A880]/20 px-3 py-1 rounded-full uppercase">
-                    {tour.badge[lang]}
+                    {t(tour.badge[lang])}
                   </span>
                   <span className="text-[11px] text-slate-500 font-mono flex items-center gap-1 text-right">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#C5A880] flex-shrink-0" /> {tour.protocol[lang]}
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#C5A880] flex-shrink-0" /> {t(tour.protocol[lang])}
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="text-xl font-serif text-white group-hover:text-[#C5A880] transition-colors">{tour.title[lang]}</h4>
+                  <h4 className="text-xl font-serif text-white group-hover:text-[#C5A880] transition-colors">{t(tour.title[lang])}</h4>
                   <p className="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#C5A880]/80 flex-shrink-0" /> {tour.subtitle[lang]}
+                    <MapPin className="w-3.5 h-3.5 text-[#C5A880]/80 flex-shrink-0" /> {t(tour.subtitle[lang])}
                   </p>
                 </div>
 
                 <div className="p-3 rounded-lg bg-[#07080A] border border-white/5">
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block mb-1">{ui.coreObjective}</span>
-                  <p className="text-xs font-medium text-slate-200">{tour.objective[lang]}</p>
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block mb-1">{t(ui.coreObjective)}</span>
+                  <p className="text-xs font-medium text-slate-200">{t(tour.objective[lang])}</p>
                 </div>
 
                 <div className="space-y-2.5 pt-2">
-                  <span className="text-[10px] uppercase tracking-widest text-[#C5A880] font-semibold block">{ui.curatedHighlights}</span>
+                  <span className="text-[10px] uppercase tracking-widest text-[#C5A880] font-semibold block">{t(ui.curatedHighlights)}</span>
                   {tour.highlights[lang].map((item, idx) => (
                     <div key={idx} className="flex items-start space-x-2.5 text-xs text-slate-300">
                       <ChevronRight className="w-3.5 h-3.5 text-[#C5A880] flex-shrink-0 mt-0.5" />
-                      <span>{item}</span>
+                      <span>{t(item)}</span>
                     </div>
                   ))}
                 </div>
@@ -1151,7 +1154,7 @@ export default function IndochinePrivateLanding() {
                   onClick={() => handleSelectToCustomize(tour.title[lang], 'Corridor')}
                   className="w-full py-3 rounded-lg bg-white/5 hover:bg-[#C5A880] text-slate-200 hover:text-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer border border-white/10 hover:border-[#C5A880]"
                 >
-                  {ui.customizeBtn} <ArrowRight className="w-3.5 h-3.5" />
+                  {t(ui.customizeBtn)} <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
@@ -1162,10 +1165,10 @@ export default function IndochinePrivateLanding() {
       {/* Bespoke Seasonal & Trophy Collections */}
       <section id="trophy-collections" className="py-20 px-6 max-w-6xl mx-auto space-y-12">
         <div className="text-center space-y-3">
-          <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">{ui.trophyEyebrow}</span>
-          <h3 className="text-3xl md:text-4xl font-serif text-white">{ui.trophyTitle}</h3>
+          <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">{t(ui.trophyEyebrow)}</span>
+          <h3 className="text-3xl md:text-4xl font-serif text-white">{t(ui.trophyTitle)}</h3>
           <p className="text-xs text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            {ui.trophySub}
+            {t(ui.trophySub)}
           </p>
         </div>
 
@@ -1184,25 +1187,25 @@ export default function IndochinePrivateLanding() {
                         <IconComponent className="w-5 h-5" />
                       </div>
                       <div>
-                        <span className="text-[10px] uppercase tracking-widest text-[#C5A880] font-semibold block">{collection.category[lang]}</span>
-                        <h4 className="text-lg font-serif text-white">{collection.title[lang]}</h4>
+                        <span className="text-[10px] uppercase tracking-widest text-[#C5A880] font-semibold block">{t(collection.category[lang])}</span>
+                        <h4 className="text-lg font-serif text-white">{t(collection.title[lang])}</h4>
                       </div>
                     </div>
                   </div>
 
                   <p className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#C5A880] flex-shrink-0" /> {collection.subtitle[lang]}
+                    <MapPin className="w-3.5 h-3.5 text-[#C5A880] flex-shrink-0" /> {t(collection.subtitle[lang])}
                   </p>
 
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    {collection.description[lang]}
+                    {t(collection.description[lang])}
                   </p>
 
                   <div className="space-y-2 pt-2 border-t border-white/5">
                     {collection.items[lang].map((item, idx) => (
                       <div key={idx} className="flex items-start space-x-2.5 text-xs text-slate-400">
                         <ChevronRight className="w-3.5 h-3.5 text-[#C5A880] flex-shrink-0 mt-0.5" />
-                        <span>{item}</span>
+                        <span>{t(item)}</span>
                       </div>
                     ))}
                   </div>
@@ -1213,7 +1216,7 @@ export default function IndochinePrivateLanding() {
                     onClick={() => handleSelectToCustomize(collection.title[lang], 'Private Dossier')}
                     className="w-full py-3 rounded-lg bg-[#C5A880]/10 hover:bg-[#C5A880] text-[#C5A880] hover:text-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer border border-[#C5A880]/30"
                   >
-                    {ui.dossierBtn} <ArrowRight className="w-3.5 h-3.5" />
+                    {t(ui.dossierBtn)} <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -1226,56 +1229,56 @@ export default function IndochinePrivateLanding() {
       <section id="dispatch" className="py-24 px-6 max-w-3xl mx-auto">
         <div className="p-8 md:p-12 rounded-3xl bg-[#0D0F12] border border-[#C5A880]/30 shadow-2xl relative">
           <div className="space-y-3 text-center mb-8">
-            <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">{ui.deskEyebrow}</span>
-            <h3 className="text-2xl md:text-3xl font-serif text-white">{ui.deskTitle}</h3>
+            <span className="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">{t(ui.deskEyebrow)}</span>
+            <h3 className="text-2xl md:text-3xl font-serif text-white">{t(ui.deskTitle)}</h3>
             <p className="text-xs text-slate-400 max-w-md mx-auto">
-              {ui.deskSub}
+              {t(ui.deskSub)}
             </p>
           </div>
 
           {submitted ? (
             <div className="p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-center space-y-3">
               <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
-              <h4 className="text-base font-medium text-white">{ui.successTitle}</h4>
+              <h4 className="text-base font-medium text-white">{t(ui.successTitle)}</h4>
               <p className="text-xs text-slate-300">
-                {ui.successDesc}
+                {t(ui.successDesc)}
               </p>
               <button
                 onClick={() => setSubmitted(false)}
                 className="mt-2 text-xs text-[#C5A880] underline hover:text-white cursor-pointer"
               >
-                {ui.submitAnother}
+                {t(ui.submitAnother)}
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">{ui.labelName}</label>
+                  <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">{t(ui.labelName)}</label>
                   <input 
                     type="text" 
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    placeholder={ui.placeholderName}
+                    placeholder={t(ui.placeholderName)}
                     className="w-full text-xs p-3 rounded-lg bg-[#07080A] border border-white/10 focus:border-[#C5A880] focus:outline-none text-slate-200"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">{ui.labelContact}</label>
+                  <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">{t(ui.labelContact)}</label>
                   <input 
                     type="text" 
                     required
                     value={formData.phoneOrZalo}
                     onChange={(e) => setFormData({...formData, phoneOrZalo: e.target.value})}
-                    placeholder={ui.placeholderContact}
+                    placeholder={t(ui.placeholderContact)}
                     className="w-full text-xs p-3 rounded-lg bg-[#07080A] border border-white/10 focus:border-[#C5A880] focus:outline-none text-slate-200"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">{ui.labelSelection}</label>
+                <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">{t(ui.labelSelection)}</label>
                 <input 
                   type="text"
                   value={formData.corridor}
@@ -1285,12 +1288,12 @@ export default function IndochinePrivateLanding() {
               </div>
 
               <div>
-                <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">{ui.labelNotes}</label>
+                <label className="text-[11px] uppercase tracking-wider text-slate-400 block mb-1.5">{t(ui.labelNotes)}</label>
                 <textarea 
                   rows={3}
                   value={formData.notes}
                   onChange={(e) => setFormData({...formData, notes: e.target.value})}
-                  placeholder={ui.placeholderNotes}
+                  placeholder={t(ui.placeholderNotes)}
                   className="w-full text-xs p-3 rounded-lg bg-[#07080A] border border-white/10 focus:border-[#C5A880] focus:outline-none text-slate-200"
                 />
               </div>
@@ -1309,11 +1312,11 @@ export default function IndochinePrivateLanding() {
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" /> {ui.submittingBtn}
+                    <Loader2 className="w-4 h-4 animate-spin" /> {t(ui.submittingBtn)}
                   </>
                 ) : (
                   <>
-                    <Send className="w-3.5 h-3.5" /> {ui.submitBtn}
+                    <Send className="w-3.5 h-3.5" /> {t(ui.submitBtn)}
                   </>
                 )}
               </button>
@@ -1324,9 +1327,9 @@ export default function IndochinePrivateLanding() {
 
       {/* Footer */}
       <footer className="py-12 px-6 border-t border-white/5 text-center text-slate-500 text-xs space-y-3">
-        <p className="tracking-widest uppercase text-[#C5A880] font-serif">{ui.footerTitle}</p>
+        <p className="tracking-widest uppercase text-[#C5A880] font-serif">{t(ui.footerTitle)}</p>
         <p className="text-[11px] max-w-md mx-auto">
-          {ui.footerSub}
+          {t(ui.footerSub)}
         </p>
       </footer>
     </div>

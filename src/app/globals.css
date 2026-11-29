@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, Cambria, "Times New Roman", Times, serif;
+
   --color-obsidian-950: #07080a;
   --color-obsidian-900: #0d0f12;
   --color-obsidian-800: #16191f;
